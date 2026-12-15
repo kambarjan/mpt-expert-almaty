@@ -1,0 +1,38 @@
+<div id="rday" class="rday" role="region" aria-label="Поздравление с Днём независимости" hidden>
+ <svg class="rday-sun" viewBox="0 0 40 40" aria-hidden="true"><g fill="#FEC50C"><circle cx="20" cy="20" r="7"/><g stroke="#FEC50C" stroke-width="2" stroke-linecap="round"><path d="M20 4v5M20 31v5M4 20h5M31 20h5M8.7 8.7l3.5 3.5M27.8 27.8l3.5 3.5M8.7 31.3l3.5-3.5M27.8 12.2l3.5-3.5"/></g></g></svg>
+ <div class="rday-txt"><b>С Днём независимости, Казахстан! 🇰🇿</b><span>MRT Expert Almaty поздравляет вас с праздником</span></div>
+ <button type="button" class="rday-x" aria-label="Закрыть поздравление">×</button>
+</div>
+<style>
+.rday{position:relative;z-index:60;display:flex;align-items:center;gap:12px;padding:6px 44px 6px 12px;gap:10px;background:linear-gradient(90deg,#0b2a33 0%,#00586a 45%,#00AFCA 100%);border-bottom:2px solid #FEC50C;color:#fff;font-family:inherit}
+.rday[hidden]{display:none}
+.rday::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;opacity:.55;background:repeating-linear-gradient(135deg,#FEC50C 0 4px,transparent 4px 10px)}
+.rday-sun{width:24px;height:24px;flex:none}
+.rday-txt{display:flex;flex-direction:column;line-height:1.2}
+.rday-txt b{font-size:15px;font-weight:800;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.45)}
+.rday-txt span{font-size:12.5px;font-weight:600;color:#FFE38A}
+.rday-x{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:34px;height:34px;border:0;border-radius:50%;background:rgba(0,0,0,.28);color:#fff;font-size:22px;line-height:1;cursor:pointer}
+@media(min-width:768px){.rday{justify-content:center;padding:9px 52px}.rday-txt{flex-direction:row;align-items:baseline;gap:14px}.rday-txt b{font-size:20px}.rday-txt span{font-size:16px}}
+</style>
+<script>
+(function(){var b=document.getElementById('rday');if(!b)return;
+var UTC5=5*60*60*1000;
+function midnightUtc5(y,m,d){return Date.UTC(y,m,d)-UTC5;}
+var indepEnd=midnightUtc5(2026,11,17),nyEnd=midnightUtc5(2027,0,1),now=Date.now();
+var title,label,key;
+if(now<indepEnd){
+ title='С Днём независимости, Казахстан! 🇰🇿';
+ label='Поздравление с Днём независимости';
+ key='indep2026';
+}else if(now<nyEnd){
+ title='С наступающим Новым годом! 🎄';
+ label='Поздравление с наступающим Новым годом';
+ key='ny2027';
+}else return;
+try{if(localStorage.getItem(key)==='closed')return;}catch(e){}
+b.setAttribute('aria-label',label);
+var heading=b.querySelector('.rday-txt b');
+if(heading) heading.textContent=title;
+b.hidden=false;
+b.querySelector('.rday-x').onclick=function(){b.hidden=true;try{localStorage.setItem(key,'closed')}catch(e){}};})();
+</script>
